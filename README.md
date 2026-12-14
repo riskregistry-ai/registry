@@ -14,6 +14,16 @@ A record is cited by distribution and identifier. For example, cite **AI Risk Re
 
 To propose a correction, identify the distribution, record, source and evidence for the change. Accepted corrections appear in a new release. If material must be withdrawn for confidentiality or redistribution reasons, keep its identifier in the release index with the reason and any successor. Copies already distributed may persist.
 
+## Reading crosswalk quotations
+
+Starting with preview 202612.7, each claim includes the publisher's selected words
+in `sources` and a reading copy in `display_quote`. A mapping's
+`decision_card.display_quote` shows the wording for that particular link.
+When a mapping selects more specific spans, it also lists them in `sources`.
+Reading copies normalize whitespace and mark internal omissions with `[...]`.
+The control, object, and explanation are registry analysis. ISO/IEC 42001
+provides references and analysis only.
+
 ## Licensing
 
-The local preview of the first official release includes the [CC BY-NC 4.0 license](releases/202612.6/LICENSE.txt) and [additional permissions](releases/202612.6/ADDITIONAL-PERMISSIONS.md). The licensor and commercial contact are placeholders during preview. Third-party source materials retain their own terms. Consult the files supplied with the distribution you use. Earlier previews retain their original notices.
+The local preview of the first official release includes the [CC BY-NC 4.0 license](releases/202612.8/LICENSE.txt) and [additional permissions](releases/202612.8/ADDITIONAL-PERMISSIONS.md). The licensor and commercial contact are placeholders during preview. Third-party source materials retain their own terms. Consult the files supplied with the distribution you use. Earlier previews retain their original notices.

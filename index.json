@@ -1,5 +1,5 @@
 {
-  "current": "202612.6",
+  "current": "202612.8",
   "releases": {
     "202612.0": {
       "core": "202612.0",
@@ -40,6 +40,20 @@
       "date": "2026-12-14",
       "manifest_sha256": "29ee92c522a7b039ba52b84d3807a2a1d1f2b8fb07133dab253cf443c479c4bb",
       "notes": "Preview the CC BY-NC 4.0 license and additional permissions. The risk definitions, rules and crosswalks are unchanged.",
+      "status": "available"
+    },
+    "202612.7": {
+      "core": "202612.5",
+      "date": "2026-12-14",
+      "manifest_sha256": "b59561f3c32b73b0aa47bc017024bf99cac51004a752aa3ad6aee03d42270016",
+      "notes": "Include verbatim publisher quotations alongside the crosswalk analysis. ISO/IEC 42001 remains reference-only. Risk definitions and mapping decisions are unchanged.",
+      "status": "available"
+    },
+    "202612.8": {
+      "core": "202612.8",
+      "date": "2026-12-14",
+      "manifest_sha256": "b74a745a95d73a6cfe30c517ebbd8392ac4feac71608c109c1fd49e174577a38",
+      "notes": "Add seven Class 2 risks, broaden fourteen existing risks and update their relationships and crosswalks. Include publisher quotations except for ISO/IEC 42001.",
       "status": "available"
     }
   }
