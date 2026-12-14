@@ -1,5 +1,5 @@
 {
-  "current": "202612.2",
+  "current": "202612.5",
   "releases": {
     "202612.0": {
       "core": "202612.0",
@@ -26,6 +26,13 @@
       "date": "2026-12-14",
       "manifest_sha256": "14db9f2279ad45fff1e34bca328d25d1d4c34554bb6789cf4a029bf7406f159b",
       "notes": "Reconcile standing conditions with their linked techniques, clarify record text and update mapping extents and explanations. This local preview retains the earlier pinned release for citations.",
+      "status": "available"
+    },
+    "202612.5": {
+      "core": "202612.5",
+      "date": "2026-12-14",
+      "manifest_sha256": "f8919a43e89edbd2d6f67ef762b1cb882aac08e9966ee212cb7a14ff8810be63",
+      "notes": "Clarify the triggers for intervention after an incident and how concealment exploits incomplete delegation records.",
       "status": "available"
     }
   }
