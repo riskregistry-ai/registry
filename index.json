@@ -1,0 +1,25 @@
+{
+  "current": "202612.1",
+  "releases": {
+    "202612.0": {
+      "core": "202612.0",
+      "core_files": {
+        "core.json": "4b4a16c3b83f83c6cb1724738a2c22eaf0a77ce68a368b8e217d84c30d953a83",
+        "guidance/rules.md": "ea750e3231f4648297475704d152fbceb954f989049d1ad811ba166c6717a814"
+      },
+      "date": "2026-12-14",
+      "manifest_sha256": "7c6e61630cc51cb53e78c6ccd63a4347f054c92f10d7844750cc29d937450adf",
+      "notes": "First local preview with public risk definitions, directed relationships and selected crosswalks.",
+      "reason": "Local preview included editorial intervention notes in two crosswalk editions. Published replacement separates those notes from the mapping reasons.",
+      "replacement": "202612.1",
+      "status": "withdrawn"
+    },
+    "202612.1": {
+      "core": "202612.0",
+      "date": "2026-12-14",
+      "manifest_sha256": "ed4088ad3eb1cb816fd5555f7e0a68ffc912f72a087481ab6ba3064fbebb4408",
+      "notes": "Local preview. Separate recommendations from the reasons for mapping a risk, retaining the underlying coverage decisions.",
+      "status": "available"
+    }
+  }
+}
