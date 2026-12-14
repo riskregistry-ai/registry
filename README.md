@@ -14,4 +14,6 @@ A record is cited by distribution and identifier. For example, cite **AI Risk Re
 
 To propose a correction, identify the distribution, record, source and evidence for the change. Accepted corrections appear in a new release. If material must be withdrawn for confidentiality or redistribution reasons, keep its identifier in the release index with the reason and any successor. Copies already distributed may persist.
 
-Redistribution terms are pending. This local preview does not grant rights in third-party sources.
+## Licensing
+
+The local preview of the first official release includes the [CC BY-NC 4.0 license](releases/202612.6/LICENSE.txt) and [additional permissions](releases/202612.6/ADDITIONAL-PERMISSIONS.md). The licensor and commercial contact are placeholders during preview. Third-party source materials retain their own terms. Consult the files supplied with the distribution you use. Earlier previews retain their original notices.

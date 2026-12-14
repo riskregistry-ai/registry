@@ -1,5 +1,5 @@
 {
-  "current": "202612.5",
+  "current": "202612.6",
   "releases": {
     "202612.0": {
       "core": "202612.0",
@@ -33,6 +33,13 @@
       "date": "2026-12-14",
       "manifest_sha256": "f8919a43e89edbd2d6f67ef762b1cb882aac08e9966ee212cb7a14ff8810be63",
       "notes": "Clarify the triggers for intervention after an incident and how concealment exploits incomplete delegation records.",
+      "status": "available"
+    },
+    "202612.6": {
+      "core": "202612.5",
+      "date": "2026-12-14",
+      "manifest_sha256": "29ee92c522a7b039ba52b84d3807a2a1d1f2b8fb07133dab253cf443c479c4bb",
+      "notes": "Preview the CC BY-NC 4.0 license and additional permissions. The risk definitions, rules and crosswalks are unchanged.",
       "status": "available"
     }
   }
