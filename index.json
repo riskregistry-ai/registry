@@ -1,5 +1,5 @@
 {
-  "current": "202612.1",
+  "current": "202612.2",
   "releases": {
     "202612.0": {
       "core": "202612.0",
@@ -19,6 +19,13 @@
       "date": "2026-12-14",
       "manifest_sha256": "ed4088ad3eb1cb816fd5555f7e0a68ffc912f72a087481ab6ba3064fbebb4408",
       "notes": "Local preview. Separate recommendations from the reasons for mapping a risk, retaining the underlying coverage decisions.",
+      "status": "available"
+    },
+    "202612.2": {
+      "core": "202612.2",
+      "date": "2026-12-14",
+      "manifest_sha256": "14db9f2279ad45fff1e34bca328d25d1d4c34554bb6789cf4a029bf7406f159b",
+      "notes": "Reconcile standing conditions with their linked techniques, clarify record text and update mapping extents and explanations. This local preview retains the earlier pinned release for citations.",
       "status": "available"
     }
   }
