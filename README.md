@@ -14,6 +14,69 @@ A record is cited by distribution and identifier. For example, cite **AI Risk Re
 
 To propose a correction, identify the distribution, record, source and evidence for the change. Accepted corrections appear in a new release. If material must be withdrawn for confidentiality or redistribution reasons, keep its identifier in the release index with the reason and any successor. Copies already distributed may persist.
 
+## Signed releases
+
+Use the archive and the matching `.sigstore.json` from the
+[GitHub release](https://github.com/riskregistry-ai/registry/releases).
+For example, to check the first public beta with
+[Cosign](https://docs.sigstore.dev/cosign/verifying/verify/) and the standalone
+data verifier, start in a clean directory with Python 3.12 or later and
+`jsonschema>=4.23` installed.
+
+```sh
+version=202701.1-beta.01
+archive="registry-$version.tar.gz"
+cosign verify-blob "$archive" --bundle "$archive.sigstore.json" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity "https://github.com/riskregistry-ai/registry/.github/workflows/release.yml@refs/tags/v$version"
+```
+
+After signature verification succeeds, unpack into an empty directory and
+check the files against the authenticated manifest.
+
+```sh
+mkdir data
+tar -xzf "$archive" -C data
+cd data
+python verify.py "$(python -c 'import hashlib, pathlib; print(hashlib.sha256(pathlib.Path("manifest.json").read_bytes()).hexdigest())')"
+```
+
+The archive contains one complete distribution, including `manifest.json` and
+`registry.zip`. The inner ZIP is a smaller bulk download. The outer manifest
+covers both the ZIP and the individual files.
+
+Launch betas use `202701.1-beta.01` through `202701.1-beta.99`. Cite a beta with
+the record identifier and its exact GitHub prerelease. The website moves to
+the next version and does not retain old beta URLs. The first official release
+uses `202701.1`.
+
+## Publishing a distribution
+
+Before the first tag, enable
+[immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)
+and restrict creation of tags matching `v*` to maintainers. Check the
+[workflow](.github/workflows/release.yml) can request a GitHub OIDC token
+and publish releases. No stored signing key is needed.
+
+1. Review the public files, crosswalk selection, terms and the corresponding
+   `index.json` entry. Record the approved manifest digest. Commit the
+   directory and index together on `main`.
+2. Test locally with `python -m unittest discover -s tests`. Run
+   `python bin/package-release.py --tag v202701.1-beta.01 --output dist`
+   for the exact tag, replacing the example as needed. The packager verifies
+   a fresh extraction before returning the archive.
+3. Push the reviewed commit to `main`, then tag that same commit, for example
+   `git tag v202701.1-beta.01` and `git push origin v202701.1-beta.01`.
+   GitHub Actions signs the archive, attaches both files to a draft and
+   verifies the signature before publishing. The suffix marks a prerelease.
+   Use fresh unsuffixed tags from the official release onward.
+4. Check the downloaded pair using the commands above. If a run failed after
+   creating a draft, inspect and remove that unpublished draft before retrying.
+   Corrections to a published release require a new distribution identifier.
+
+The [site](https://github.com/riskregistry-ai/site) has its own releases.
+Publishing data does not change the live website.
+
 ## Reading crosswalk quotations
 
 Starting with preview 202612.7, each claim includes the publisher's selected words
