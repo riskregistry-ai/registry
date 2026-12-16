@@ -12,7 +12,7 @@ The verifier checks the selected file set, content digests, JSON schemas, hierar
 
 A record is cited by distribution and identifier. For example, cite **AI Risk Registry 202612.1, R-1110.001**. The rules, methodology and editorial decisions are under `guidance/`. Each edition includes its own terms, source references, coverage and mapping rationale. Class 4 legal examples are illustrative.
 
-To propose a correction, identify the distribution, record, source and evidence for the change. Accepted corrections appear in a new release. If material must be withdrawn for confidentiality or redistribution reasons, keep its identifier in the release index with the reason and any successor. Copies already distributed may persist.
+[Propose a correction on GitHub](https://github.com/riskregistry-ai/registry/issues/new?template=correction.yml). Identify the release and record, explain what is wrong and suggest a change. Issues are public. Please leave out confidential information. Accepted corrections appear in a new release. If material must be withdrawn for confidentiality or redistribution reasons, keep its identifier in the release index with the reason and any successor. Copies already distributed may persist.
 
 ## Signed releases
 

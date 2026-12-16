@@ -1,0 +1,50 @@
+name: Propose a correction
+description: Suggest a correction to a registry record, crosswalk or guidance page.
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out confidential information.
+  - type: input
+    id: release
+    attributes:
+      label: Registry release
+      description: Enter the full version with any beta suffix.
+      placeholder: 202701.1-beta.01
+    validations:
+      required: true
+  - type: input
+    id: record
+    attributes:
+      label: Record or page
+      description: Give the identifier or the page and section. For a mapping, include the edition, source node and risk ID.
+      placeholder: aiuc / B008.2 / R-2830.001
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text or mapping
+      description: Quote the statement or identify the mapping in question.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What does it get wrong?
+      description: Give a concrete counterexample or explain which statement is false. Cite the relevant source or nearby record where applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed correction
+      description: Suggest replacement wording or describe how the mapping should change.
+    validations:
+      required: true
+  - type: checkboxes
+    id: cc0
+    attributes:
+      label: Contribution terms
+      options:
+        - label: I dedicate my original contributions in this correction to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+          required: true
