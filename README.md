@@ -14,6 +14,8 @@ A record is cited by distribution and identifier. For example, cite **AI Risk Re
 
 [Propose a correction on GitHub](https://github.com/riskregistry-ai/registry/issues/new?template=correction.yml). Identify the release and record, explain what is wrong and suggest a change. Issues are public. Please leave out confidential information. Accepted corrections appear in a new release. If material must be withdrawn for confidentiality or redistribution reasons, keep its identifier in the release index with the reason and any successor. Copies already distributed may persist.
 
+See [AI Risk Registry Contributors](CONTRIBUTORS.md) for project credits.
+
 ## Signed releases
 
 Use the archive and the matching `.sigstore.json` from the
@@ -89,4 +91,12 @@ provides references and analysis only.
 
 ## Licensing
 
-The local preview of the first official release includes the [CC BY-NC 4.0 license](releases/202612.8/LICENSE.txt) and [additional permissions](releases/202612.8/ADDITIONAL-PERMISSIONS.md). The licensor and commercial contact are placeholders during preview. Third-party source materials retain their own terms. Consult the files supplied with the distribution you use. Earlier previews retain their original notices.
+© 2026 AI Risk Registry Contributors
+
+For attribution, credit **AI Risk Registry Contributors**. For commercial licensing,
+contact [licensing@riskregistry.ai](mailto:licensing@riskregistry.ai).
+
+Preview 202612.8 includes the [CC BY-NC 4.0 license](releases/202612.8/LICENSE.txt)
+and [additional permissions](releases/202612.8/ADDITIONAL-PERMISSIONS.md).
+Consult the files supplied with the release you use. Earlier previews retain their
+original notices. Third-party source materials retain their own terms.
