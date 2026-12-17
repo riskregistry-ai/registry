@@ -1,5 +1,5 @@
 {
-  "current": "202612.8",
+  "current": "202701.1-beta.02",
   "releases": {
     "202612.0": {
       "core": "202612.0",
@@ -54,6 +54,13 @@
       "date": "2026-12-14",
       "manifest_sha256": "b74a745a95d73a6cfe30c517ebbd8392ac4feac71608c109c1fd49e174577a38",
       "notes": "Add seven Class 2 risks, broaden fourteen existing risks and update their relationships and crosswalks. Include publisher quotations except for ISO/IEC 42001.",
+      "status": "available"
+    },
+    "202701.1-beta.02": {
+      "core": "202701.1-beta.02",
+      "date": "2026-12-16",
+      "manifest_sha256": "aa795c00c96647d902f45cd91ac91a026f89dc9c200f94c74bc3905affc522f9",
+      "notes": "Local preview with revised crosswalk coverage and five new causal links covering memorization, evaluation and safeguard fragility.",
       "status": "available"
     }
   }
