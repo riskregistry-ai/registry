@@ -93,10 +93,8 @@ provides references and analysis only.
 
 ## Licensing
 
-© 2026 AI Risk Registry Contributors
-
-For attribution, credit **AI Risk Registry Contributors**. For commercial licensing,
-email **licensing(at)riskregistry.ai**. Replace `(at)` with `@`.
+For attribution, credit **Van Lindberg and the AI Risk Registry Contributors**.
+For commercial licensing, email **licensing(at)riskregistry.ai**. Replace `(at)` with `@`.
 
 The [CC BY-NC 4.0 license](releases/202701.1-beta.02/LICENSE.txt)
 and [additional permissions](releases/202701.1-beta.02/ADDITIONAL-PERMISSIONS.md) apply to this beta.

@@ -2,7 +2,7 @@
 
 **Van Lindberg** ([@VanL](https://github.com/VanL)) founded the AI Risk Registry and is the primary author of its classification scheme, risk definitions and crosswalks.
 
-We thank the contributors who identify gaps, test the rules against concrete cases, suggest wording and review mappings. When sharing registry content, credit **AI Risk Registry Contributors** as described in the [licensing terms](README.md#licensing).
+We thank the contributors who identify gaps, test the rules against concrete cases, suggest wording and review mappings. When sharing registry content, credit **Van Lindberg and the AI Risk Registry Contributors** as described in the [licensing terms](README.md#licensing).
 
 ## Contribute
 
