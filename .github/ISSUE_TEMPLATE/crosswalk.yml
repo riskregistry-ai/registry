@@ -1,0 +1,53 @@
+name: Propose a new crosswalk
+description: Suggest a framework, standard or new edition to map to the registry.
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out confidential information. You do not need to upload the document or prepare a mapping.
+  - type: input
+    id: reference
+    attributes:
+      label: Publisher and title
+      description: Name the organization and the framework, standard or other reference.
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Edition or date
+      description: Give the version or publication date. For a continuously updated reference, give the date you consulted it.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: Link to the publisher’s document or catalog entry for this edition.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: What should the crosswalk cover?
+      description: Indicate whether you mean the whole reference or particular sections. Include section numbers if available.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Who would use this crosswalk and how?
+      description: Explain what the comparison would help someone do. For a new edition, mention any changes that matter for AI risk.
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Registry release
+      description: If you have a particular registry release in mind, include the full version with any beta suffix.
+  - type: checkboxes
+    id: cc0
+    attributes:
+      label: Contribution terms
+      options:
+        - label: I dedicate my original contributions in this proposal to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+          required: true

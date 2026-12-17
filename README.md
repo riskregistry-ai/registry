@@ -12,7 +12,9 @@ The verifier checks the selected file set, content digests, JSON schemas, hierar
 
 A record is cited by distribution and identifier. For example, cite **[AI Risk Registry 202701.1-beta.02](https://github.com/riskregistry-ai/registry/releases/tag/v202701.1-beta.02), R-1110.001**. The rules, methodology and editorial decisions are under `guidance/`. Each edition includes its own terms, source references, coverage and mapping rationale. Class 4 legal examples are illustrative.
 
-[Propose a correction on GitHub](https://github.com/riskregistry-ai/registry/issues/new?template=correction.yml). Identify the release and record, explain what is wrong and suggest a change. Issues are public. Please leave out confidential information. Accepted corrections appear in a new release. If material must be withdrawn for confidentiality or redistribution reasons, keep its identifier in the release index with the reason and any successor. Copies already distributed may persist.
+Use GitHub Issues to [propose a correction](https://github.com/riskregistry-ai/registry/issues/new?template=correction.yml), [suggest an addition or change](https://github.com/riskregistry-ai/registry/issues/new?template=proposal.yml) or [propose a new crosswalk](https://github.com/riskregistry-ai/registry/issues/new?template=crosswalk.yml). For a correction, identify the release and record, explain what is wrong and suggest a change. Issues are public. Please leave out confidential information.
+
+Accepted changes appear in a new release. If material must be withdrawn for confidentiality or redistribution reasons, keep its identifier in the release index with the reason and any successor. Copies already distributed may persist.
 
 See [AI Risk Registry Contributors](CONTRIBUTORS.md) for project credits.
 
@@ -94,7 +96,7 @@ provides references and analysis only.
 © 2026 AI Risk Registry Contributors
 
 For attribution, credit **AI Risk Registry Contributors**. For commercial licensing,
-contact [licensing@riskregistry.ai](mailto:licensing@riskregistry.ai).
+email **licensing(at)riskregistry.ai**. Replace `(at)` with `@`.
 
 The [CC BY-NC 4.0 license](releases/202701.1-beta.02/LICENSE.txt)
 and [additional permissions](releases/202701.1-beta.02/ADDITIONAL-PERMISSIONS.md) apply to this beta.

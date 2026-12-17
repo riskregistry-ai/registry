@@ -1,0 +1,51 @@
+name: Propose an addition or change
+description: Suggest a risk, a causal relationship or a change to the hierarchy, rules or guidance.
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out confidential information.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like to propose?
+      options:
+        - New risk
+        - Change to a risk definition
+        - Split or merger
+        - Change to the hierarchy
+        - Causal relationship
+        - Classification rule or guidance
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Registry release
+      description: If you have a particular release in mind, include the full version with any beta suffix.
+  - type: input
+    id: record
+    attributes:
+      label: Related records or guidance
+      description: Give any relevant identifiers or the page and section. For a causal relationship, identify both risks.
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Describe the proposal in your own words. You can suggest wording if you have it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Why would this improve the registry?
+      description: Give a concrete example or link to a source. For a new risk or a split, explain how a reviewer could distinguish the risks. For a causal relationship, explain how one risk could lead to the other.
+    validations:
+      required: true
+  - type: checkboxes
+    id: cc0
+    attributes:
+      label: Contribution terms
+      options:
+        - label: I dedicate my original contributions in this proposal to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+          required: true
