@@ -1,6 +1,6 @@
 # AI Risk Registry
 
-This checkout contains the public data and documentation for local evaluation. Each distribution is immutable. No public launch or v1.0 stability commitment has been made.
+The [AI Risk Registry](https://riskregistry.ai/) is in public beta. This repository contains its data and documentation. Each published distribution is immutable. The first official release will be `202701.1`.
 
 Read [the release index](index.json) for the current distribution and prior citations. Select a release from a trusted checkout and keep its manifest digest with your selection. In that release's directory, use Python 3.12 or later and jsonschema 4.23 or later.
 
@@ -10,7 +10,7 @@ python verify.py "$MANIFEST_SHA256"
 
 The verifier checks the selected file set, content digests, JSON schemas, hierarchy, relationship endpoints, mappings and the bulk download. A release directory is self-contained. To consume it, read the manifest, core.json and only the listed crosswalk editions. The bulk archive contains the same data files and their checksums. The outer manifest also covers the archive.
 
-A record is cited by distribution and identifier. For example, cite **AI Risk Registry 202612.1, R-1110.001**. The rules, methodology and editorial decisions are under `guidance/`. Each edition includes its own terms, source references, coverage and mapping rationale. Class 4 legal examples are illustrative.
+A record is cited by distribution and identifier. For example, cite **[AI Risk Registry 202701.1-beta.02](https://github.com/riskregistry-ai/registry/releases/tag/v202701.1-beta.02), R-1110.001**. The rules, methodology and editorial decisions are under `guidance/`. Each edition includes its own terms, source references, coverage and mapping rationale. Class 4 legal examples are illustrative.
 
 [Propose a correction on GitHub](https://github.com/riskregistry-ai/registry/issues/new?template=correction.yml). Identify the release and record, explain what is wrong and suggest a change. Issues are public. Please leave out confidential information. Accepted corrections appear in a new release. If material must be withdrawn for confidentiality or redistribution reasons, keep its identifier in the release index with the reason and any successor. Copies already distributed may persist.
 
@@ -20,13 +20,13 @@ See [AI Risk Registry Contributors](CONTRIBUTORS.md) for project credits.
 
 Use the archive and the matching `.sigstore.json` from the
 [GitHub release](https://github.com/riskregistry-ai/registry/releases).
-For example, to check the first public beta with
+For example, to check the public beta with
 [Cosign](https://docs.sigstore.dev/cosign/verifying/verify/) and the standalone
 data verifier, start in a clean directory with Python 3.12 or later and
 `jsonschema>=4.23` installed.
 
 ```sh
-version=202701.1-beta.01
+version=202701.1-beta.02
 archive="registry-$version.tar.gz"
 cosign verify-blob "$archive" --bundle "$archive.sigstore.json" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
@@ -64,11 +64,11 @@ and publish releases. No stored signing key is needed.
    `index.json` entry. Record the approved manifest digest. Commit the
    directory and index together on `main`.
 2. Test locally with `python -m unittest discover -s tests`. Run
-   `python bin/package-release.py --tag v202701.1-beta.01 --output dist`
-   for the exact tag, replacing the example as needed. The packager verifies
+   `python bin/package-release.py --tag "$tag" --output dist`
+   with `tag` set to the new version including its leading `v`. The packager verifies
    a fresh extraction before returning the archive.
 3. Push the reviewed commit to `main`, then tag that same commit, for example
-   `git tag v202701.1-beta.01` and `git push origin v202701.1-beta.01`.
+   `git tag "$tag"` and `git push origin "refs/tags/$tag"`.
    GitHub Actions signs the archive, attaches both files to a draft and
    verifies the signature before publishing. The suffix marks a prerelease.
    Use fresh unsuffixed tags from the official release onward.
@@ -96,7 +96,7 @@ provides references and analysis only.
 For attribution, credit **AI Risk Registry Contributors**. For commercial licensing,
 contact [licensing@riskregistry.ai](mailto:licensing@riskregistry.ai).
 
-Preview 202612.8 includes the [CC BY-NC 4.0 license](releases/202612.8/LICENSE.txt)
-and [additional permissions](releases/202612.8/ADDITIONAL-PERMISSIONS.md).
+The [CC BY-NC 4.0 license](releases/202701.1-beta.02/LICENSE.txt)
+and [additional permissions](releases/202701.1-beta.02/ADDITIONAL-PERMISSIONS.md) apply to this beta.
 Consult the files supplied with the release you use. Earlier previews retain their
 original notices. Third-party source materials retain their own terms.
