@@ -1,5 +1,5 @@
 {
-  "current": "202701.1-beta.02",
+  "current": "202701.1-beta.03",
   "releases": {
     "202612.0": {
       "core": "202612.0",
@@ -61,6 +61,13 @@
       "date": "2026-12-16",
       "manifest_sha256": "aa795c00c96647d902f45cd91ac91a026f89dc9c200f94c74bc3905affc522f9",
       "notes": "Local preview with revised crosswalk coverage and five new causal links covering memorization, evaluation and safeguard fragility.",
+      "status": "available"
+    },
+    "202701.1-beta.03": {
+      "core": "202701.1-beta.03",
+      "date": "2026-12-21",
+      "manifest_sha256": "797b5f161a9a17bf1df67fc54aad13eb2622e12031fe72fc8c4f3f51b9ef542e",
+      "notes": "Beta 3 adds 12 risks, bringing the registry to 518. New entries cover benchmark selection and tuning bias, miscalibrated confidence scores, correlated failures in redundant AI components, and covert communication between agents. The registry now distinguishes inconsistent treatment of comparable individuals from group bias, and lack of an independent internal reporting route from suppression of reporting. This release also revises crosswalks and causal links. The additional permissions omit the collective copyright notice. The grant is unchanged.",
       "status": "available"
     }
   }
