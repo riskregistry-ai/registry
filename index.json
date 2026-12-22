@@ -1,5 +1,5 @@
 {
-  "current": "202701.1-beta.04",
+  "current": "202701.1-beta.05",
   "releases": {
     "202612.0": {
       "core": "202612.0",
@@ -75,6 +75,13 @@
       "date": "2026-12-22",
       "manifest_sha256": "1717a9a9499900e973f0705d4c1fcde11ec66da5653399642734c1fa7b812745",
       "notes": "Beta 4 adds nine risks, bringing the registry to 527. They cover geographic limits on AI processing, training data restrictions, decision input provenance, data flow documentation, and how agents handle goals, summaries and authority. This release also clarifies risks involving model intermediaries and bundled chat templates, and updates the AI Risk Map and NIST AI RMF crosswalks.",
+      "status": "available"
+    },
+    "202701.1-beta.05": {
+      "core": "202701.1-beta.05",
+      "date": "2026-12-22",
+      "manifest_sha256": "3231b5727666b0bdfd02c89243c6b813156265f8bebf0aaec69b454242a98723",
+      "notes": "Corrects first-release attribution and clarifies risks involving agent collusion, competition and binding commitments made by AI systems.",
       "status": "available"
     }
   }

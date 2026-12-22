@@ -10,7 +10,7 @@ python verify.py "$MANIFEST_SHA256"
 
 The verifier checks the selected file set, content digests, JSON schemas, hierarchy, relationship endpoints, mappings and the bulk download. A release directory is self-contained. To consume it, read the manifest, core.json and only the listed crosswalk editions. The bulk archive contains the same data files and their checksums. The outer manifest also covers the archive.
 
-A record is cited by distribution and identifier. For example, cite **[AI Risk Registry 202701.1-beta.02](https://github.com/riskregistry-ai/registry/releases/tag/v202701.1-beta.02), R-1110.001**. The rules, methodology and editorial decisions are under `guidance/`. Each edition includes its own terms, source references, coverage and mapping rationale. Class 4 legal examples are illustrative.
+A record is cited by distribution and identifier. For example, cite **[AI Risk Registry 202701.1-beta.05](https://riskregistry.ai/releases/202701.1/R-1110.001), R-1110.001**. The rules, methodology and editorial decisions are under `guidance/`. Each edition includes its own terms, source references, coverage and mapping rationale. Class 4 legal examples are illustrative.
 
 Use GitHub Issues to [propose a correction](https://github.com/riskregistry-ai/registry/issues/new?template=correction.yml), [suggest an addition or change](https://github.com/riskregistry-ai/registry/issues/new?template=proposal.yml) or [propose a new crosswalk](https://github.com/riskregistry-ai/registry/issues/new?template=crosswalk.yml). For a correction, identify the release and record, explain what is wrong and suggest a change. Issues are public. Please leave out confidential information.
 
@@ -28,7 +28,7 @@ data verifier, start in a clean directory with Python 3.12 or later and
 `jsonschema>=4.23` installed.
 
 ```sh
-version=202701.1-beta.02
+version=202701.1-beta.05
 archive="registry-$version.tar.gz"
 cosign verify-blob "$archive" --bundle "$archive.sigstore.json" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
@@ -49,10 +49,10 @@ The archive contains one complete distribution, including `manifest.json` and
 `registry.zip`. The inner ZIP is a smaller bulk download. The outer manifest
 covers both the ZIP and the individual files.
 
-Launch betas use `202701.1-beta.01` through `202701.1-beta.99`. Cite a beta with
-the record identifier and its exact GitHub prerelease. The website moves to
-the next version and does not retain old beta URLs. The first official release
-uses `202701.1`.
+Launch betas use `202701.1-beta.01` through `202701.1-beta.99`. The permanent
+[edition link](https://riskregistry.ai/releases/202701.1/) shows the latest beta
+until the first official release. Include the exact beta version in citations
+so readers can retrieve that draft from the signed GitHub releases.
 
 ## Publishing a distribution
 
@@ -96,7 +96,7 @@ provides references and analysis only.
 For attribution, credit **Van Lindberg and the AI Risk Registry Contributors**.
 For commercial licensing, email **licensing(at)riskregistry.ai**. Replace `(at)` with `@`.
 
-The [CC BY-NC 4.0 license](releases/202701.1-beta.02/LICENSE.txt)
-and [additional permissions](releases/202701.1-beta.02/ADDITIONAL-PERMISSIONS.md) apply to this beta.
+The [CC BY-NC 4.0 license](releases/202701.1-beta.05/LICENSE.txt)
+and [additional permissions](releases/202701.1-beta.05/ADDITIONAL-PERMISSIONS.md) apply to this beta.
 Consult the files supplied with the release you use. Earlier previews retain their
 original notices. Third-party source materials retain their own terms.
