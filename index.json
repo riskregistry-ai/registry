@@ -1,5 +1,5 @@
 {
-  "current": "202701.1-beta.03",
+  "current": "202701.1-beta.04",
   "releases": {
     "202612.0": {
       "core": "202612.0",
@@ -68,6 +68,13 @@
       "date": "2026-12-21",
       "manifest_sha256": "797b5f161a9a17bf1df67fc54aad13eb2622e12031fe72fc8c4f3f51b9ef542e",
       "notes": "Beta 3 adds 12 risks, bringing the registry to 518. New entries cover benchmark selection and tuning bias, miscalibrated confidence scores, correlated failures in redundant AI components, and covert communication between agents. The registry now distinguishes inconsistent treatment of comparable individuals from group bias, and lack of an independent internal reporting route from suppression of reporting. This release also revises crosswalks and causal links. The additional permissions omit the collective copyright notice. The grant is unchanged.",
+      "status": "available"
+    },
+    "202701.1-beta.04": {
+      "core": "202701.1-beta.04",
+      "date": "2026-12-22",
+      "manifest_sha256": "1717a9a9499900e973f0705d4c1fcde11ec66da5653399642734c1fa7b812745",
+      "notes": "Beta 4 adds nine risks, bringing the registry to 527. They cover geographic limits on AI processing, training data restrictions, decision input provenance, data flow documentation, and how agents handle goals, summaries and authority. This release also clarifies risks involving model intermediaries and bundled chat templates, and updates the AI Risk Map and NIST AI RMF crosswalks.",
       "status": "available"
     }
   }
