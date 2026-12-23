@@ -1,0 +1,954 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Risk Registry crosswalk edition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "revision",
+    "core",
+    "url",
+    "axis",
+    "terms",
+    "methodology",
+    "nodes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{16}$"
+    },
+    "core": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://[^\\s]+$"
+    },
+    "axis": {
+      "enum": [
+        "control",
+        "threat",
+        "vulnerability",
+        "harm",
+        "phase",
+        "unspecified",
+        "mixed"
+      ]
+    },
+    "terms": {
+      "type": "string",
+      "minLength": 1
+    },
+    "methodology": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "url"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "aiuc_application": {
+          "enum": [
+            "mandatory",
+            "optional",
+            "retired"
+          ]
+        },
+        "mapping_kind": {
+          "enum": [
+            "control_coverage",
+            "evidence",
+            "not_mapped"
+          ]
+        },
+        "mapping_confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "supplementary_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "covered",
+            "excluded",
+            "framing",
+            "uncovered"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "control": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "assurance",
+            "preventive",
+            "detective",
+            "corrective",
+            "related-issue",
+            "cause",
+            "consequence",
+            "amplifier",
+            "control-failure"
+          ]
+        },
+        "obligation": {
+          "enum": [
+            "required",
+            "should",
+            "may"
+          ]
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inverted": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^R-[1-4]\\d{3}\\.\\d{3}$"
+          }
+        },
+        "evidences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "local_remainder_uncovered": {
+          "type": "boolean"
+        },
+        "sources": {
+          "$ref": "#/$defs/sources"
+        },
+        "display_quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "dropped": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_id",
+        "rationale",
+        "claims"
+      ],
+      "properties": {
+        "risk_id": {
+          "type": "string",
+          "pattern": "^R-[1-4]\\d{3}\\.\\d{3}$"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "shared": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "situation",
+        "extent",
+        "text"
+      ],
+      "properties": {
+        "situation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extent": {
+          "enum": [
+            "whole",
+            "part"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "registryOnly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upstream_home": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "upstreamOnly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "situation",
+        "extent",
+        "text",
+        "covered_by"
+      ],
+      "properties": {
+        "situation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extent": {
+          "enum": [
+            "whole",
+            "part"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "covered_by": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "regions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shared",
+        "registry_only",
+        "upstream_only"
+      ],
+      "properties": {
+        "shared": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shared"
+          }
+        },
+        "registry_only": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/registryOnly"
+          }
+        },
+        "upstream_only": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/upstreamOnly"
+          }
+        }
+      }
+    },
+    "argument": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "construction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_no_registry_only": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_no_upstream_only": {
+          "type": "string",
+          "minLength": 1
+        },
+        "example_basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "companion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "implicated_by",
+        "mechanism"
+      ],
+      "properties": {
+        "implicated_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism": {
+          "type": "string",
+          "minLength": 1
+        },
+        "additional_condition": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parent",
+        "situations"
+      ],
+      "properties": {
+        "parent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "situations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upstream_control": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upstream_object": {
+          "type": "string",
+          "minLength": 1
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "obligation": {
+          "enum": [
+            "required",
+            "should",
+            "may"
+          ]
+        },
+        "role": {
+          "enum": [
+            "assurance",
+            "preventive",
+            "detective",
+            "corrective",
+            "related-issue",
+            "cause",
+            "consequence",
+            "amplifier",
+            "control-failure"
+          ]
+        }
+      }
+    },
+    "decisionCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role_badge",
+        "claims",
+        "card_relation"
+      ],
+      "properties": {
+        "role_badge": {
+          "enum": [
+            "primary",
+            "companion",
+            "mitigated_threat",
+            "evidence"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "card_relation": {
+          "enum": [
+            "related",
+            "equivalent",
+            "subset_of",
+            "superset_of"
+          ]
+        },
+        "claim_summaries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/summary"
+          }
+        },
+        "inverted": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "card_upstream_only": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/upstreamOnly"
+          }
+        },
+        "other_node_situations_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "inherited_explanation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "parent_external_id",
+            "parent_external_name",
+            "parent_relation",
+            "summary"
+          ],
+          "properties": {
+            "parent_external_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parent_external_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parent_relation": {
+              "enum": [
+                "related",
+                "equivalent",
+                "subset_of",
+                "superset_of"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "matched_drops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "risk_id",
+              "rationale"
+            ],
+            "properties": {
+              "risk_id": {
+                "type": "string",
+                "pattern": "^R-[1-4]\\d{3}\\.\\d{3}$"
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "display_quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_id",
+        "relation",
+        "basis",
+        "claims",
+        "rationale",
+        "regions",
+        "secondary",
+        "named_example",
+        "decision_card"
+      ],
+      "properties": {
+        "risk_id": {
+          "type": "string",
+          "pattern": "^R-[1-4]\\d{3}\\.\\d{3}$"
+        },
+        "relation": {
+          "enum": [
+            "related",
+            "equivalent",
+            "subset_of",
+            "superset_of"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "direct",
+            "companion",
+            "evidence"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regions": {
+          "$ref": "#/$defs/regions"
+        },
+        "secondary": {
+          "type": "boolean"
+        },
+        "named_example": {
+          "type": "boolean"
+        },
+        "decision_card": {
+          "$ref": "#/$defs/decisionCard"
+        },
+        "argument": {
+          "$ref": "#/$defs/argument"
+        },
+        "companion": {
+          "$ref": "#/$defs/companion"
+        },
+        "evidences": {
+          "$ref": "#/$defs/evidences"
+        },
+        "sources": {
+          "$ref": "#/$defs/sources"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "companion"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "companion"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "evidence"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "evidences"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "direct"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "regions": {
+                "properties": {
+                  "shared": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "url",
+        "axis",
+        "shape",
+        "fit",
+        "metadata",
+        "claims",
+        "mappings",
+        "dropped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$"
+        },
+        "axis": {
+          "enum": [
+            "control",
+            "threat",
+            "vulnerability",
+            "harm",
+            "phase",
+            "unspecified"
+          ]
+        },
+        "shape": {
+          "enum": [
+            "leaf",
+            "category",
+            "control",
+            "unspecified"
+          ]
+        },
+        "fit": {
+          "enum": [
+            "full",
+            "partial",
+            "out_of_scope",
+            "none"
+          ]
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mapping"
+          }
+        },
+        "dropped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dropped"
+          }
+        },
+        "passages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "owner",
+              "id",
+              "text",
+              "omissions"
+            ],
+            "properties": {
+              "owner": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "omissions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "start",
+                    "end",
+                    "words",
+                    "text"
+                  ],
+                  "properties": {
+                    "start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "words": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "passage",
+          "quote",
+          "owner",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "passage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Inclusive Unicode code point index in the exported passage."
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Exclusive Unicode code point index in the exported passage."
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "id": {
+        "const": "iso_42001"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "nodes": {
+        "items": {
+          "properties": {
+            "claims": {
+              "items": {
+                "properties": {
+                  "display_quote": false,
+                  "sources": false
+                }
+              }
+            },
+            "mappings": {
+              "items": {
+                "properties": {
+                  "sources": false,
+                  "decision_card": {
+                    "properties": {
+                      "display_quote": false
+                    }
+                  }
+                }
+              }
+            },
+            "passages": false
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "nodes": {
+        "items": {
+          "properties": {
+            "claims": {
+              "items": {
+                "required": [
+                  "sources",
+                  "display_quote"
+                ]
+              }
+            },
+            "mappings": {
+              "items": {
+                "properties": {
+                  "decision_card": {
+                    "required": [
+                      "display_quote"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "passages"
+          ]
+        }
+      }
+    }
+  }
+}

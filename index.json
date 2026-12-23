@@ -1,5 +1,5 @@
 {
-  "current": "202701.1-beta.05",
+  "current": "202701.1-beta.06",
   "releases": {
     "202612.0": {
       "core": "202612.0",
@@ -82,6 +82,13 @@
       "date": "2026-12-22",
       "manifest_sha256": "3231b5727666b0bdfd02c89243c6b813156265f8bebf0aaec69b454242a98723",
       "notes": "Corrects first-release attribution and clarifies risks involving agent collusion, competition and binding commitments made by AI systems.",
+      "status": "available"
+    },
+    "202701.1-beta.06": {
+      "core": "202701.1-beta.06",
+      "date": "2026-12-23",
+      "manifest_sha256": "a2eba7b18eda47ea2b999d7d7191dd9190b887cd90c704778ebf6c20c6975ee2",
+      "notes": "Adds ordered publisher excerpts, intervening text and quotation offsets for 13 framework editions. ISO/IEC 42001 remains citation-only.",
       "status": "available"
     }
   }
