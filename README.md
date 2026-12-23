@@ -93,10 +93,14 @@ provides references and analysis only.
 
 ## Licensing
 
+The [MIT License](LICENSE) covers only the project's software code and its technical documentation, including the standalone `verify.py` distributed with registry releases.
+
+Registry content, including risk definitions, crosswalks, methodology and editorial text, is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) with [additional permissions](https://riskregistry.ai/use/licensing#additional-permissions). Third-party materials retain their own licenses.
+
 For attribution, credit **Van Lindberg and the AI Risk Registry Contributors**.
 For commercial licensing, email **licensing(at)riskregistry.ai**. Replace `(at)` with `@`.
 
 The [CC BY-NC 4.0 license](releases/202701.1-beta.06/LICENSE.txt)
 and [additional permissions](releases/202701.1-beta.06/ADDITIONAL-PERMISSIONS.md) apply to this beta.
 Consult the files supplied with the release you use. Earlier previews retain their
-original notices. Third-party source materials retain their own terms.
+original notices.
