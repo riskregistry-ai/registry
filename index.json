@@ -1,5 +1,5 @@
 {
-  "current": "202701.1-beta.06",
+  "current": "202701.1-beta.07",
   "releases": {
     "202612.0": {
       "core": "202612.0",
@@ -89,6 +89,13 @@
       "date": "2026-12-23",
       "manifest_sha256": "a2eba7b18eda47ea2b999d7d7191dd9190b887cd90c704778ebf6c20c6975ee2",
       "notes": "Adds ordered publisher excerpts, intervening text and quotation offsets for 13 framework editions. ISO/IEC 42001 remains citation-only.",
+      "status": "available"
+    },
+    "202701.1-beta.07": {
+      "core": "202701.1-beta.07",
+      "date": "2026-12-29",
+      "manifest_sha256": "b539112c20c023dee1910a15b07cdfa50a81a0f79a2a9204e12be70652c4db33",
+      "notes": "Beta 7 adds nine risks and one pattern, bringing the registry to 538 risks across 116 patterns. New entries cover ungrounded fallback after retrieval or data-access failure, exposed AI system configuration, re-identifiable synthetic data, correction of learned personal data, AI supply-chain security requirements, training-data rights and privacy due diligence on supplied models, sensitivity classification and secure disposal of AI representations, and organizational AI risk tiering. This release also widens seven existing risks covering poisoned skills and plugins, cumulative energy and self-hosted consumption limits, model and embedding erasure deadlines, pre-contract supplier due diligence, and decommissioning and partner weight recall, and updates causal links and framework crosswalks.",
       "status": "available"
     }
   }

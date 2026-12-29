@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Risk Registry core",
+  "type": "object",
+  "properties": {
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_order": {
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "deprecated"
+            ]
+          },
+          "code": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[1-4]$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "slug",
+          "description",
+          "display_order",
+          "status",
+          "code",
+          "id"
+        ]
+      }
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_order": {
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "deprecated"
+            ]
+          },
+          "code": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^R-[1-4][1-9]00$"
+          },
+          "class_id": {
+            "type": "string",
+            "pattern": "^[1-4]$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "slug",
+          "description",
+          "display_order",
+          "status",
+          "code",
+          "id",
+          "class_id"
+        ]
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_order": {
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "deprecated"
+            ]
+          },
+          "code": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^R-[1-4][1-9]\\d{2}$"
+          },
+          "domain_id": {
+            "type": "string",
+            "pattern": "^R-[1-4][1-9]00$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "slug",
+          "description",
+          "display_order",
+          "status",
+          "code",
+          "id",
+          "domain_id"
+        ]
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_order": {
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "deprecated"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^R-[1-4][1-9]\\d{2}\\.\\d{3}$"
+          },
+          "pattern_id": {
+            "type": "string",
+            "pattern": "^R-[1-4][1-9]\\d{2}$"
+          },
+          "concern": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sequence": {
+            "type": "integer"
+          },
+          "introduced_in": {
+            "type": "string",
+            "pattern": "^(?:[0-9]{4}(?:0[1-9]|1[0-2])\\.[0-9]|202701\\.1-beta\\.(?:0[1-9]|[1-9][0-9]))$"
+          },
+          "deprecated_in": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?:[0-9]{4}(?:0[1-9]|1[0-2])\\.[0-9]|202701\\.1-beta\\.(?:0[1-9]|[1-9][0-9]))$"
+              }
+            ]
+          },
+          "control": {
+            "type": "string",
+            "minLength": 1
+          },
+          "object_of_control": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protective_regime": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protected_subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "superseded_by": {
+            "type": "string",
+            "pattern": "^R-[1-4][1-9]\\d{2}\\.\\d{3}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "slug",
+          "description",
+          "display_order",
+          "status",
+          "id",
+          "pattern_id",
+          "concern",
+          "sequence",
+          "introduced_in",
+          "deprecated_in"
+        ],
+        "if": {
+          "properties": {
+            "id": {
+              "pattern": "^R-4"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "protected_subject",
+            "protective_regime"
+          ],
+          "properties": {
+            "control": false,
+            "object_of_control": false
+          }
+        },
+        "else": {
+          "required": [
+            "control",
+            "object_of_control"
+          ],
+          "properties": {
+            "protected_subject": false,
+            "protective_regime": false
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "pattern": "^R-[1-4][1-9]\\d{2}\\.\\d{3}$"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^R-[1-4][1-9]\\d{2}\\.\\d{3}$"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationship_type": {
+            "enum": [
+              "exploits",
+              "causes",
+              "enabled_by"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "target",
+          "note",
+          "relationship_type"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "classes",
+    "domains",
+    "patterns",
+    "risks",
+    "relationships"
+  ]
+}
